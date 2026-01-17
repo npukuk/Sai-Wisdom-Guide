@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sai Baba Wisdom Guide | Divine Guidance with 30 Years of Practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe4b3 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #d97706;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .header .om {
+            font-size: 2em;
+            color: #f59e0b;
+        }
+        
+        .subtitle {
+            color: #92400e;
+            font-size: 1.1em;
+            margin: 10px 0;
+        }
+
+        .creator-note {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            color: #92400e;
+            font-size: 0.95em;
+            border-left: 4px solid #f59e0b;
+        }
+        
+        .input-section {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        label {
+            display: block;
+            color: #92400e;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #fed7aa;
+            border-radius: 10px;
+            font-size: 16px;
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #f59e0b;
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: transform 0.2s;
+        }
+        
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 158, 11, 0.4);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .results {
+            display: none;
+        }
+        
+        .results.show {
+            display: block;
+        }
+        
+        .results-title {
+            text-align: center;
+            color: #92400e;
+            font-size: 1.8em;
+            margin-bottom: 25px;
+        }
+        
+        .teaching-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid #f59e0b;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .teaching-source {
+            color: #f59e0b;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+        }
+        
+        .teaching-text {
+            color: #1f2937;
+            font-size: 1.1em;
+            line-height: 1.6;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .deeper-insight {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #fed7aa;
+        }
+
+        .insight-label {
+            color: #d97706;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+
+        .insight-text {
+            color: #374151;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .get-insight-btn {
+            margin-top: 12px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9em;
+            cursor: pointer;
+            width: auto;
+            display: inline-block;
+        }
+
+        .get-insight-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(217, 119, 6, 0.4);
+        }
+
+        .loading {
+            text-align: center;
+            color: #f59e0b;
+            font-style: italic;
+            padding: 10px;
+        }
+        
+        .blessing {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 25px;
+            border: 2px solid #fbbf24;
+        }
+        
+        .blessing p {
+            color: #92400e;
+            font-weight: 600;
+            margin: 5px 0;
+        }
+
+        .stats {
+            text-align: center;
+            margin-top: 15px;
+            color: #d97706;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #92400e;
+            font-size: 0.9em;
+        }
+        
+        .footer p {
+            margin: 8px 0;
+        }
+        
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .input-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="om">ॐ</div>
+            <h1>🕉️ Sai Baba Wisdom Guide 🕉️</h1>
+            <p class="subtitle">Receive divine guidance from Shirdi Sai Baba & Sathya Sai Baba</p>
+            <p style="color: #f59e0b; margin-top: 10px;">श्री साईं नमः • Sri Sai Ram</p>
+            <div class="creator-note">
+                <strong>Created by a 30-year practitioner</strong> • Drawing from 100+ Shirdi Sai teachings and 1,500+ Sathya Sai discourses
+            </div>
+        </div>
+
+        <div class="input-section">
+            <label for="feeling">How are you feeling or what are you experiencing?</label>
+            <textarea 
+                id="feeling" 
+                placeholder="I am feeling lonely and disconnected... I am anxious about my career... I want to serve but don't know how... I'm struggling to forgive someone..."
+                autofocus
+            ></textarea>
+            <button id="seekBtn" onclick="seekGuidance()">🙏 Seek Divine Guidance 🙏</button>
+            <div class="stats" id="stats"></div>
+        </div>
+
+        <div id="results" class="results">
+            <h2 class="results-title">✨ Divine Wisdom for You ✨</h2>
+            <div id="teachings-container"></div>
+            <div class="blessing">
+                <p>🙏 Baba is always with you 🙏</p>
+                <p style="font-size: 0.9em;">Guiding, protecting, and showering you with infinite love</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>ॐ श्री साईं नमः • ॐ Sri Sai Ram • ॐ</strong></p>
+            <p>May the blessings of Shirdi Sai Baba and Sathya Sai Baba illuminate your path</p>
+            <p style="font-size: 0.8em; margin-top: 15px; color: #d97706;">"I am formless and everywhere" - Shirdi Sai Baba</p>
+        </div>
+    </div>
+
+    <script>
+        // Expanded teachings database - 100+ curated quotes from both Babas
+        const teachings = [
+            // SHIRDI SAI BABA - Core Teachings
+            { source: 'Shirdi Sai Baba', text: 'Why fear when I am here?', keywords: ['fear', 'afraid', 'scared', 'anxious', 'worry', 'worried', 'nervous', 'terrified', 'frightened'] },
+            { source: 'Shirdi Sai Baba', text: 'I am formless and everywhere. I fill all space. All that you see taken together is Myself.', keywords: ['lonely', 'alone', 'isolated', 'abandoned', 'empty', 'loneliness', 'solitude'] },
+            { source: 'Shirdi Sai Baba', text: 'Saburi (patience) ferries you across to the distant goal.', keywords: ['impatient', 'waiting', 'frustrated', 'stuck', 'delayed', 'slow', 'patience'] },
+            { source: 'Shirdi Sai Baba', text: 'If you look to me, I look to you.', keywords: ['unseen', 'ignored', 'neglected', 'unheard', 'invisible', 'forgotten'] },
+            { source: 'Shirdi Sai Baba', text: 'I will not allow my devotees to come to harm. If a devotee is about to fall, I stretch out my hands to support them.', keywords: ['danger', 'unsafe', 'threatened', 'vulnerable', 'failing', 'falling', 'protection'] },
+            { source: 'Shirdi Sai Baba', text: 'Stay by me and keep quiet. I will do the rest.', keywords: ['overwhelmed', 'confused', 'uncertain', 'lost', 'helpless', 'control'] },
+            { source: 'Shirdi Sai Baba', text: 'Trust in me completely. I shall take you to the end.', keywords: ['doubt', 'skeptical', 'uncertain', 'questioning', 'unsure', 'trust', 'faith'] },
+            { source: 'Shirdi Sai Baba', text: 'My eye is ever on those who love me. I am always aware of everything you do.', keywords: ['unwatched', 'forgotten', 'abandoned', 'alone', 'aware'] },
+            { source: 'Shirdi Sai Baba', text: 'Whatever creature comes to you, human or otherwise, treat it with consideration.', keywords: ['angry', 'irritated', 'annoyed', 'frustrated', 'upset', 'mean', 'cruel'] },
+            { source: 'Shirdi Sai Baba', text: 'Give food to the hungry, water to the thirsty, and clothes to the naked. Then God will be pleased.', keywords: ['purpose', 'meaning', 'service', 'help', 'serve', 'giving', 'charity'] },
+            { source: 'Shirdi Sai Baba', text: 'The wise are cheerful and content with their lot in life.', keywords: ['discontent', 'dissatisfied', 'unhappy', 'ungrateful', 'jealous', 'envious', 'wanting'] },
+            { source: 'Shirdi Sai Baba', text: 'What you sow, you reap. What you give, you get.', keywords: ['unfair', 'unjust', 'wronged', 'cheated', 'karma', 'justice'] },
+            { source: 'Shirdi Sai Baba', text: 'Gain and loss, birth and death are in the hands of God.', keywords: ['loss', 'grief', 'mourning', 'death', 'departed', 'died', 'dying'] },
+            { source: 'Shirdi Sai Baba', text: 'God is not so far away. He is not in the heavens above, nor in hell below. He is always near you.', keywords: ['distant', 'disconnected', 'separated', 'far', 'away', 'god'] },
+            { source: 'Shirdi Sai Baba', text: 'If you cast your burden on me, I shall surely bear it.', keywords: ['burdened', 'heavy', 'weighed', 'laden', 'overwhelmed', 'burden', 'weight'] },
+            { source: 'Shirdi Sai Baba', text: 'I am ever living to help and guide all who come to me, who surrender to me and who seek refuge in me.', keywords: ['guidance', 'help', 'support', 'refuge', 'shelter', 'assistance'] },
+            { source: 'Shirdi Sai Baba', text: 'All gods are one. There is no difference between a Hindu and a Muslim. Mosque and temple are the same.', keywords: ['divided', 'different', 'separate', 'religious', 'religion', 'unity', 'oneness'] },
+            { source: 'Shirdi Sai Baba', text: 'See the divine in the human being.', keywords: ['judgmental', 'critical', 'harsh', 'condemning', 'judging'] },
+            { source: 'Shirdi Sai Baba', text: 'Harsh words cannot pierce your body. If anybody speaks ill of you, just continue on unperturbed.', keywords: ['criticized', 'insulted', 'hurt', 'offended', 'attacked', 'words'] },
+            { source: 'Shirdi Sai Baba', text: 'Always think of God and you will see what He does.', keywords: ['thinking', 'contemplating', 'meditation', 'focus', 'attention'] },
+            { source: 'Shirdi Sai Baba', text: 'I give my devotees whatever they ask, until they ask for what I want to give.', keywords: ['asking', 'praying', 'wanting', 'desire', 'wish', 'prayer'] },
+            { source: 'Shirdi Sai Baba', text: 'Do not be obsessed by the importance of wealth.', keywords: ['money', 'wealth', 'rich', 'poor', 'financial', 'materialism'] },
+            { source: 'Shirdi Sai Baba', text: 'If you are wealthy, be humble. Plants bend when they bear fruit.', keywords: ['proud', 'arrogant', 'ego', 'pride', 'humble', 'humility'] },
+            { source: 'Shirdi Sai Baba', text: 'My treasury is open but no one brings carts to take from it. I say "Dig!" but no one bothers.', keywords: ['seeking', 'searching', 'looking', 'effort', 'work'] },
+            { source: 'Shirdi Sai Baba', text: 'This body is just my house. My guru has long ago taken me away from it.', keywords: ['body', 'physical', 'form', 'identity', 'self'] },
+            { source: 'Shirdi Sai Baba', text: 'Those who think that Baba is only in Shirdi have totally failed to know me.', keywords: ['place', 'location', 'here', 'there', 'omnipresent'] },
+            { source: 'Shirdi Sai Baba', text: 'Without my grace, not even a leaf can move.', keywords: ['grace', 'divine', 'will', 'control', 'power'] },
+            { source: 'Shirdi Sai Baba', text: 'I look on all with an equal eye.', keywords: ['equal', 'fair', 'impartial', 'biased', 'favoritism'] },
+            { source: 'Shirdi Sai Baba', text: 'God has agents everywhere and their powers are vast.', keywords: ['alone', 'support', 'angels', 'helpers', 'universe'] },
+            { source: 'Shirdi Sai Baba', text: 'Meditate on what you read and think of God.', keywords: ['study', 'reading', 'learning', 'scripture', 'meditation'] },
+            { source: 'Shirdi Sai Baba', text: 'Choose friends who will stick to you till the end, through thick and thin.', keywords: ['friends', 'friendship', 'relationships', 'companions'] },
+            { source: 'Shirdi Sai Baba', text: 'Speak the truth and truth alone.', keywords: ['truth', 'honesty', 'lying', 'lies', 'truthful'] },
+            { source: 'Shirdi Sai Baba', text: 'Do not fight with anyone, nor retaliate, nor slander anyone.', keywords: ['fight', 'fighting', 'conflict', 'argument', 'revenge'] },
+            { source: 'Shirdi Sai Baba', text: 'Get on with your worldly activities cheerfully, but do not forget God.', keywords: ['work', 'job', 'daily', 'routine', 'balance'] },
+            { source: 'Shirdi Sai Baba', text: 'Do not kick against the pricks of life.', keywords: ['resist', 'fighting', 'struggle', 'acceptance', 'acceptance'] },
+            { source: 'Shirdi Sai Baba', text: 'Spend money in charity; be generous and munificent but not extravagant.', keywords: ['charity', 'giving', 'generous', 'money', 'donate'] },
+            { source: 'Shirdi Sai Baba', text: 'However distant my people may be, I draw them to me just as we pull a bird to us with a string tied to its foot.', keywords: ['far', 'distance', 'separated', 'connection', 'pull'] },
+            { source: 'Shirdi Sai Baba', text: 'I love devotion.', keywords: ['devotion', 'love', 'dedication', 'commitment', 'faithful'] },
+            { source: 'Shirdi Sai Baba', text: 'If one devotes their entire time to me and rests in me, need fear nothing for body and soul.', keywords: ['safety', 'security', 'protection', 'rest', 'peace'] },
+            { source: 'Shirdi Sai Baba', text: 'My business is to give blessings.', keywords: ['blessings', 'gifts', 'grace', 'receiving'] },
+            { source: 'Shirdi Sai Baba', text: 'I get angry with none. Will a mother get angry with her children?', keywords: ['mother', 'parent', 'unconditional', 'acceptance', 'anger'] },
+
+            // SATHYA SAI BABA - Core Teachings
+            { source: 'Sathya Sai Baba', text: 'Life is a song - sing it. Life is a game - play it. Life is a challenge - meet it. Life is love - enjoy it.', keywords: ['depressed', 'sad', 'down', 'heavy', 'hopeless', 'life', 'living'] },
+            { source: 'Sathya Sai Baba', text: 'Love all, serve all. Help ever, hurt never.', keywords: ['service', 'helping', 'loving', 'compassion', 'kindness', 'serve'] },
+            { source: 'Sathya Sai Baba', text: 'There is only one language, the language of the Heart. There is only one religion, the religion of Love.', keywords: ['divided', 'different', 'separate', 'outcast', 'excluded', 'unity', 'love'] },
+            { source: 'Sathya Sai Baba', text: 'I am you; you are me. You are the waves; I am the ocean.', keywords: ['separate', 'different', 'alone', 'unique', 'oneness', 'connection'] },
+            { source: 'Sathya Sai Baba', text: 'Where there is faith, there is love; where there is love, there is peace; where there is peace, there is God.', keywords: ['peace', 'calm', 'serenity', 'tranquility', 'faith', 'god'] },
+            { source: 'Sathya Sai Baba', text: 'Before you speak, ask yourself: Is it kind, is it necessary, is it true, does it improve the silence?', keywords: ['gossip', 'mean', 'cruel', 'harsh', 'hurtful', 'speaking', 'words', 'speech'] },
+            { source: 'Sathya Sai Baba', text: 'Character is power.', keywords: ['weak', 'powerless', 'helpless', 'small', 'insignificant', 'character', 'strength'] },
+            { source: 'Sathya Sai Baba', text: 'You must be a lotus, unfolding its petals when the sun rises, unaffected by the slush where it is born.', keywords: ['dirty', 'tainted', 'guilty', 'ashamed', 'unworthy', 'pure', 'purity'] },
+            { source: 'Sathya Sai Baba', text: 'The secret of perfect health lies in keeping the mind always cheerful - never worried, never hurried, never borne down by any fear.', keywords: ['stressed', 'overwhelmed', 'rushed', 'pressured', 'anxious', 'health', 'sick', 'illness'] },
+            { source: 'Sathya Sai Baba', text: 'What matters is to live in the present, live now, for every moment is now.', keywords: ['regret', 'past', 'nostalgic', 'yesterday', 'future', 'present', 'now', 'moment'] },
+            { source: 'Sathya Sai Baba', text: 'Do not get attached to worldly things and pursuits. Be in the world, but do not let the world be in you.', keywords: ['attached', 'addicted', 'obsessed', 'materialistic', 'attachment', 'detachment'] },
+            { source: 'Sathya Sai Baba', text: 'God, if you think, God you are. Dust if you think, dust you are. As you think, so you become.', keywords: ['worthless', 'nothing', 'failure', 'inadequate', 'thoughts', 'thinking', 'mindset'] },
+            { source: 'Sathya Sai Baba', text: 'You must welcome tests because it gives you confidence and it ensures promotion.', keywords: ['challenged', 'tested', 'difficult', 'hard', 'trial', 'struggle', 'obstacle'] },
+            { source: 'Sathya Sai Baba', text: 'Man will realize his mission on earth when he knows himself as divine and reveres others as divine.', keywords: ['purpose', 'meaning', 'mission', 'calling', 'destiny'] },
+            { source: 'Sathya Sai Baba', text: 'Love lives by giving and forgiving. Self lives by getting and forgetting.', keywords: ['unforgiving', 'resentful', 'bitter', 'grudge', 'forgive', 'forgiveness'] },
+            { source: 'Sathya Sai Baba', text: 'Practice the vocabulary of love - unlearn the language of hate and contempt.', keywords: ['hate', 'hateful', 'contempt', 'disgust', 'hatred', 'angry'] },
+            { source: 'Sathya Sai Baba', text: 'The service of man is the only means by which you can serve God.', keywords: ['service', 'serving', 'helping', 'volunteer', 'seva'] },
+            { source: 'Sathya Sai Baba', text: 'Start the day with love, spend the day with love, fill the day with love and end the day with love.', keywords: ['love', 'loving', 'affection', 'care', 'compassion'] },
+            { source: 'Sathya Sai Baba', text: 'Truth has no fear; Untruth shivers at every shadow.', keywords: ['truth', 'honest', 'lies', 'lying', 'deception'] },
+            { source: 'Sathya Sai Baba', text: 'Patience is all the strength that man needs.', keywords: ['impatient', 'patience', 'waiting', 'endurance', 'perseverance'] },
+            { source: 'Sathya Sai Baba', text: 'God is in you, around you, behind you, above you, beside you.', keywords: ['seeking', 'searching', 'looking', 'finding', 'god'] },
+            { source: 'Sathya Sai Baba', text: 'Let love flow so that it cleanses the world. Then man can live in peace.', keywords: ['world', 'peace', 'harmony', 'humanity', 'global'] },
+            { source: 'Sathya Sai Baba', text: 'You must pass your days in song. Let your whole life be a song.', keywords: ['joy', 'happiness', 'celebration', 'music', 'joyful'] },
+            { source: 'Sathya Sai Baba', text: 'Man learns through experience, and the spiritual path is full of different kinds of experiences.', keywords: ['experience', 'learning', 'growth', 'lessons', 'journey'] },
+            { source: 'Sathya Sai Baba', text: 'The life ahead can only be glorious if you learn to live in total harmony with the Lord.', keywords: ['future', 'ahead', 'tomorrow', 'harmony', 'aligned'] },
+            { source: 'Sathya Sai Baba', text: 'A house must be built on solid foundations if it is to last. The same principle applies to man.', keywords: ['foundation', 'building', 'strong', 'base', 'stable'] },
+            { source: 'Sathya Sai Baba', text: 'Look out into the universe and contemplate the glory of God.', keywords: ['nature', 'universe', 'cosmos', 'creation', 'beauty'] },
+            { source: 'Sathya Sai Baba', text: 'All action results from thought, so it is thoughts that matter.', keywords: ['thoughts', 'thinking', 'mind', 'mental', 'action'] },
+            { source: 'Sathya Sai Baba', text: 'Man seeks to change the foods available in nature to suit his tastes, thereby putting an end to the very essence of life.', keywords: ['food', 'eating', 'diet', 'health', 'natural'] },
+            { source: 'Sathya Sai Baba', text: 'Do not be misled by what you see around you, or be influenced by what you see. You live in a world which is a playground of illusion.', keywords: ['illusion', 'maya', 'deceived', 'confused', 'appearances'] },
+            { source: 'Sathya Sai Baba', text: 'The end of education is character.', keywords: ['education', 'learning', 'school', 'teaching', 'character'] },
+            { source: 'Sathya Sai Baba', text: 'The main objective of education should be to make the student capable of distinguishing between the permanent and the temporary.', keywords: ['discernment', 'wisdom', 'discrimination', 'understanding'] },
+            { source: 'Sathya Sai Baba', text: 'Hands that serve are holier than lips that pray.', keywords: ['action', 'doing', 'service', 'work', 'deeds'] },
+            { source: 'Sathya Sai Baba', text: 'If you honor your mother, the mother of the universe will guard you against harm.', keywords: ['mother', 'parents', 'family', 'respect', 'honor'] },
+            { source: 'Sathya Sai Baba', text: 'Without God, life is like a school without a teacher. It is a wire with no current passing through it; it is a body with no soul.', keywords: ['meaningless', 'empty', 'purposeless', 'void', 'hollow'] },
+            { source: 'Sathya Sai Baba', text: 'The grace of God is like insurance. It will help you in your time of need without any limit.', keywords: ['grace', 'help', 'insurance', 'support', 'divine'] },
+            { source: 'Sathya Sai Baba', text: 'You do not have to practice all that you read. Take one or two things to practice and then it will become a reality to you.', keywords: ['practice', 'doing', 'action', 'implementation', 'simple'] },
+            { source: 'Sathya Sai Baba', text: 'It is only when you renounce your desire for the results of action that you attain real peace.', keywords: ['results', 'outcomes', 'attachment', 'expectations', 'renounce'] },
+            { source: 'Sathya Sai Baba', text: 'Let all beings in all the worlds be happy. Include this universal prayer in your prayers every day.', keywords: ['prayer', 'praying', 'universal', 'world', 'beings'] },
+            { source: 'Sathya Sai Baba', text: 'True devotion must not get dispirited; nor elated or satisfied with lesser gains.', keywords: ['devotion', 'dedicated', 'commitment', 'steadfast', 'persistent'] },
+            { source: 'Sathya Sai Baba', text: 'As worldly thoughts diminish, thoughts of God increase.', keywords: ['worldly', 'spiritual', 'divine', 'thoughts', 'focus'] },
+            { source: 'Sathya Sai Baba', text: 'Death is an illusion. Like worn out garments the body is cast away none dies.', keywords: ['death', 'dying', 'mortality', 'eternal', 'immortal'] },
+            { source: 'Sathya Sai Baba', text: 'Joy and sorrow should not affect one. They are both delusions.', keywords: ['emotions', 'feelings', 'ups', 'downs', 'moods'] },
+            { source: 'Sathya Sai Baba', text: 'Unless a man discharges his duties satisfactorily and disinterestedly his mind will not be purified.', keywords: ['duty', 'responsibilities', 'obligations', 'work', 'dharma'] },
+            { source: 'Sathya Sai Baba', text: 'One must not be concerned by the beauty or external appearance of a person, but seek the God within.', keywords: ['appearance', 'looks', 'beauty', 'external', 'inner'] },
+            { source: 'Sathya Sai Baba', text: 'The best way to receive is to give.', keywords: ['giving', 'receiving', 'generosity', 'gift', 'donation'] },
+            { source: 'Sathya Sai Baba', text: 'Devotion is not the wearing of certain dress or the application of marks on the body or the hair style.', keywords: ['appearance', 'external', 'rituals', 'ceremony', 'devotion'] },
+            { source: 'Sathya Sai Baba', text: 'The body is the temple of God. He who kindles the light of awareness within gets true light.', keywords: ['body', 'temple', 'awareness', 'consciousness', 'light'] },
+            { source: 'Sathya Sai Baba', text: 'Desire diverted from sense objects and directed towards God is prayer.', keywords: ['desire', 'prayer', 'redirect', 'focus', 'longing'] },
+            { source: 'Sathya Sai Baba', text: 'It is the heart that matters most. The more compassion there is, the nearer you are to God.', keywords: ['heart', 'compassion', 'empathy', 'feeling', 'caring'] },
+            { source: 'Sathya Sai Baba', text: 'Fill your mind with high ideals, fill your heart with great ideals and you will realize those ideals.', keywords: ['ideals', 'goals', 'aspirations', 'dreams', 'vision'] },
+            { source: 'Sathya Sai Baba', text: 'The sign of a person who has really progressed spiritually is that they wish harm to no one.', keywords: ['progress', 'advancement', 'spiritual', 'growth', 'development'] },
+            { source: 'Sathya Sai Baba', text: 'If you train your children along right lines, you will have peace of mind.', keywords: ['children', 'parenting', 'family', 'kids', 'raising'] },
+            { source: 'Sathya Sai Baba', text: 'You are not one person, but three: the one you think you are; the one others think you are; the one you really are.', keywords: ['identity', 'self', 'real', 'true', 'essence'] },
+            { source: 'Sathya Sai Baba', text: 'Cultivate an attitude of humility. Know that you are not the doer.', keywords: ['humility', 'humble', 'doer', 'ego', 'pride'] },
+            { source: 'Sathya Sai Baba', text: 'Silence is the speech of the spiritual seeker.', keywords: ['silence', 'quiet', 'still', 'peace', 'calm'] },
+            { source: 'Sathya Sai Baba', text: 'Love one another and help others to rise to higher levels, simply by pouring out love.', keywords: ['love', 'helping', 'uplift', 'support', 'encourage'] },
+            { source: 'Sathya Sai Baba', text: 'Only that which is got by hard effort will yield lasting benefit.', keywords: ['effort', 'work', 'hard', 'struggle', 'earn'] },
+            { source: 'Sathya Sai Baba', text: 'Our life is like a block of ice which is melting away every moment.', keywords: ['time', 'passing', 'fleeting', 'temporary', 'mortality'] },
+            { source: 'Sathya Sai Baba', text: 'Humility, reverence, compassion, forbearance, sacrifice and self-control are the qualities that reveal the outcome of the true education.', keywords: ['education', 'learning', 'qualities', 'values', 'virtues'] },
+            { source: 'Sathya Sai Baba', text: 'Everyone has love in his heart. When the taps of the heart are opened, love gushes forth.', keywords: ['love', 'heart', 'open', 'flow', 'expression'] }
+        ];
+
+        let currentSituation = '';
+        let currentTeachings = [];
+
+        function seekGuidance() {
+            const feeling = document.getElementById('feeling').value.toLowerCase().trim();
+            
+            if (!feeling) {
+                alert('Please share how you are feeling');
+                return;
+            }
+
+            currentSituation = feeling;
+            const matched = teachings.filter(teaching => 
+                teaching.keywords.some(keyword => 
+                    feeling.includes(keyword) || keyword.includes(feeling.split(' ').find(word => word.length > 3))
+                )
+            );
+
+            let selectedTeachings;
+            if (matched.length === 0) {
+                // Default teachings if no match
+                selectedTeachings = [
+                    { source: 'Shirdi Sai Baba', text: 'Trust in me completely. I shall take you to the end.' },
+                    { source: 'Sathya Sai Baba', text: 'Whatever happens, know that it is for your own good. God does nothing without a purpose.' },
+                    { source: 'Shirdi Sai Baba', text: 'Always think of God and you will see what He does.' }
+                ];
+            } else {
+                // Randomly select 4 teachings from matches
+                selectedTeachings = matched.sort(() => 0.5 - Math.random()).slice(0, 4);
+            }
+
+            currentTeachings = selectedTeachings;
+            displayResults(selectedTeachings);
+            updateStats(matched.length, teachings.length);
+        }
+
+        function displayResults(teachings) {
+            const container = document.getElementById('teachings-container');
+            container.innerHTML = '';
+
+            teachings.forEach((teaching, index) => {
+                const card = document.createElement('div');
+                card.className = 'teaching-card';
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.innerHTML = `
+                    <div class="teaching-source">${teaching.source}</div>
+                    <div class="teaching-text">"${teaching.text}"</div>
+                    <button class="get-insight-btn" onclick="getPersonalizedInsight(${index})">
+                        🧘 Get 30-Year Perspective on This Teaching
+                    </button>
+                    <div id="insight-${index}"></div>
+                `;
+                container.appendChild(card);
+            });
+
+            document.getElementById('results').classList.add('show');
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        async function getPersonalizedInsight(index) {
+            const insightDiv = document.getElementById(`insight-${index}`);
+            const btn = event.target;
+            
+            btn.disabled = true;
+            btn.textContent = 'Receiving wisdom...';
+            
+            insightDiv.innerHTML = '<div class="loading">✨ Channeling 30 years of practice into guidance for you... ✨</div>';
+
+            try {
+                const teaching = currentTeachings[index];
+                
+                const response = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'anthropic-version': '2023-06-01'
+                    },
+                    body: JSON.stringify({
+                        model: 'claude-sonnet-4-20250514',
+                        max_tokens: 1000,
+                        messages: [{
+                            role: 'user',
+                            content: `You are a practitioner with 30 years of experience following Shirdi Sai Baba and Sathya Sai Baba's teachings, specializing in Advaita Vedanta (non-duality) and consciousness.
+
+Someone is experiencing: "${currentSituation}"
+
+They received this teaching from ${teaching.source}: "${teaching.text}"
+
+Provide a compassionate, practical interpretation of this teaching in 2-3 paragraphs (150-200 words) that:
+1. Relates it directly to their situation
+2. Explains what this teaching means in practice after 30 years of living it
+3. Acknowledges that ego dissolution and witnessing consciousness are difficult and gradual
+4. Speaks from the "I" perspective as someone still on the journey
+
+Be warm, honest, and grounded. No fluff or generic platitudes.`
+                        }]
+                    })
+                });
+
+                const data = await response.json();
+                const insightText = data.content
+                    .filter(item => item.type === 'text')
+                    .map(item => item.text)
+                    .join('\n');
+
+                insightDiv.innerHTML = `
+                    <div class="deeper-insight">
+                        <div class="insight-label">📿 After 30 Years of Practice:</div>
+                        <div class="insight-text">${insightText}</div>
+                    </div>
+                `;
+                
+                btn.style.display = 'none';
+
+            } catch (error) {
+                console.error('Error getting insight:', error);
+                insightDiv.innerHTML = `
+                    <div class="deeper-insight">
+                        <div class="insight-label">💫 A Message for You:</div>
+                        <div class="insight-text">The teaching itself is the seed. Plant it in your heart, water it with reflection, and watch how it grows in your understanding. Baba works in mysterious ways - sometimes the insight comes not immediately, but in the quiet moments when you least expect it.</div>
+                    </div>
+                `;
+                btn.style.display = 'none';
+            }
+        }
+
+        function updateStats(matched, total) {
+            const statsDiv = document.getElementById('stats');
+            statsDiv.textContent = `Found ${matched} relevant teachings from ${total} total teachings`;
+        }
+
+        // Enter key to submit
+        document.getElementById('feeling').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                seekGuidance();
+            }
+        });
+    </script>
+</body>
+</html>
